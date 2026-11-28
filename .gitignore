@@ -1,0 +1,62 @@
+# This repository holds code only. Never commit data, results or logs
+# (UK Biobank, ADSP and ROSMAP participant-level data must not leave the cluster).
+.DS_Store
+**/__pycache__/
+.ipynb_checkpoints/
+*.ipynb
+.Rhistory
+.RData
+*.Rdata
+*.rds
+*.RDS
+
+# input / output folders
+data/
+**/data/
+**/results/
+**/logs/
+**/output/
+**/tmp_*
+results_*
+04SummStats/**/tools/
+
+# genotype / phenotype / table files
+*.bgen
+*.bgi
+*.sample
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
+*.vcf
+*.vcf.gz
+*.vcf.bgz
+*.tbi
+*.gz
+*.zip
+*.tab
+*.csv
+*.tsv
+*.txt
+*.xlsx
+*.phe
+*.hsq
+*.grm*
+
+# job output
+*.out
+*.err
+*.log
+
+# figures are produced by the scripts, not committed
+*.png
+*.pdf
+*.svg
+
+# small config table read by 03UKB/04_multi_trait (trait names + GWAS Catalog EFO IDs, no data)
+!03UKB/04_multi_trait/traits.tsv
+
+# UK Biobank Git Audit Tool output (never commit)
+ukb_audit_reports/

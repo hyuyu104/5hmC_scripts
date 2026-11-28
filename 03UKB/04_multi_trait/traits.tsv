@@ -1,0 +1,10 @@
+trait	type	transform	label	gwas_id	gwas_label
+bmi	quant	none	BMI	EFO_0004340	body mass index
+height	quant	int	Height	OBA_VT0001253	body height
+ldl	quant	int	LDL cholesterol	EFO_0004611	LDL cholesterol measurement
+hba1c	quant	int	HbA1c	EFO_0004541	HbA1c measurement
+crp	quant	int	C-reactive protein	EFO_0004458	C-reactive protein measurement
+reaction_time	quant	int	Reaction time	EFO_0008393	reaction time measurement
+ad_proxy	binary	none	AD-by-proxy	MONDO_0004975	Alzheimer disease
+dementia	binary	none	All-cause dementia	MONDO_0004975	Alzheimer disease
+null_perm	quant	none	Permuted null	NA	NA
