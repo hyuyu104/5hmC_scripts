@@ -40,8 +40,8 @@ from much larger sample sizes.
 `05_gwas_harmonize/config_gwas.tsv`, add its name to `GWAS_LIST` in `slurm_05.sh` and
 `slurm_06.sh` (finished GWAS×panel tasks are skipped automatically).
 
-GWAS analysed: Bellenguez2022 (done 2026-06); Wightman2021_noUKB, Wightman2021 (PMID 34493870)
-and ADRD2026_all/_noProxy, AD2026_noBiobank (PMID 42237039) submitted 2026-09-29.
+GWAS analysed: Bellenguez2022; Wightman2021_noUKB, Wightman2021 (PMID 34493870)
+and ADRD2026_all/_noProxy, AD2026_noBiobank (PMID 42237039).
 
 ## Conventions
 
@@ -52,7 +52,7 @@ and ADRD2026_all/_noProxy, AD2026_noBiobank (PMID 42237039) submitted 2026-09-29
 - SLURM array jobs use `#SBATCH --partition=spill`.
 - Environments on the HPC cluster: R `module load r/4.5.0`; Python `module load anaconda && conda activate iqtl`; PLINK `module load plink/1.90b6.21`; bcftools `module load bcftools/1.23.1`.
 - Two LD panels (`rosmap`, `1kg_eur`) are run in parallel throughout for comparison;
-  the ROSMAP in-sample panel is the primary result.
+  the ROSMAP in-sample panel is the primary panel.
 
 ## Key inputs (on the HPC cluster)
 

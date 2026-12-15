@@ -142,6 +142,6 @@ Only CV-R² is used (no `test_R2`).
 
 `02a_EN_MAP` answers: *which peaks are predictable from SNPs in an independent cohort?* By holding out ROS, it provides an honest estimate of generalizability. `02b_EN_ROSMAP` answers: *given that a peak is predictable, what is the best model using all available ROSMAP data?* Training on all 871 individuals maximizes statistical power for coefficient estimation.
 
-The two pipelines are complementary: peaks selected by `02a_EN_MAP` (dual threshold ≥ 0.10) provide a confident set of heritable peaks, while `02b_EN_ROSMAP` provides the corresponding full-sample models for downstream prediction in external cohorts.
+The two pipelines are complementary: `02a_EN_MAP` selects peaks with a dual threshold (≥ 0.10), while `02b_EN_ROSMAP` provides the corresponding full-sample models for downstream prediction in external cohorts.
 
 **Note on external prediction**: When applying `02b_EN_ROSMAP` models to external genotype data (e.g., ADSP), dosage values must be standardized using the `col_mean` and `col_sd` stored in the `_norm.rds` files — these are all-sample ROSMAP statistics, not MAP-only. This is in contrast to `02a_EN_MAP`, where the norm files store MAP-only statistics.

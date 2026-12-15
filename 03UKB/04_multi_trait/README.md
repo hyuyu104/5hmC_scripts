@@ -1,13 +1,10 @@
 # 04_multi_trait
 
-Extend the UKB BMI analysis (`02_bmi_assoc`) to a panel of traits to show that
-ROSMAP-trained 5hmC models transfer beyond one phenotype. Reuses the existing
+Extend the UKB BMI analysis (`02_bmi_assoc`) to a panel of traits. Reuses the existing
 UKB predictions (`02_bmi_assoc/results/predicted_5hmc.rds`) and the same sample
-(`01_prepare_data/results/covariates.txt`, N = 308,884) and model.
+(`01_prepare_data/results/covariates.txt`) and model.
 
-λ_GC is expected to be inflated at this N (polygenic signal; see
-`02_bmi_assoc/README.md`). Validity of the hits is shown by **GWAS-locus
-enrichment** (as in `02_bmi_assoc/06_relevance.R`), extended with a
+Includes **GWAS-locus enrichment** (as in `02_bmi_assoc/06_relevance.R`), extended with a
 **cross-trait specificity matrix** and a **permuted-null trait**.
 
 ## Trait panel (`traits.tsv`)
@@ -57,9 +54,9 @@ sh submit_all.sh     # on the login node: runs 02, then sbatch 01 → 03 (array 
 
 - Sig sets: Bonferroni, and FDR < 0.05 (includes Bonferroni); background = that trait's NS peaks.
 - Statistic: % of peaks whose midpoint is ≤ 100 kb from a same-trait GWAS-Catalog SNP (GRCh38; all Catalog associations, as in the BMI `06`); fold = obs / mean(null); permutation p.
-- **Specificity**: each trait's FDR peaks tested against every GWAS set. Real signal → diagonal (own-trait) enrichment exceeds off-diagonal; a peak-density artefact would enrich everywhere.
-- `n_apoe_region` flags AD/dementia peaks within APOE ±1 Mb (e4 LD; see memory note on APOE leakage).
-- Host-gene "reported" match splits Catalog gene lists on `,` `;` ` - ` ` x ` only (same rule as the fixed `02_bmi_assoc/06_relevance.R`).
+- **Specificity**: each trait's FDR peaks tested against every GWAS set.
+- `n_apoe_region` flags AD/dementia peaks within APOE ±1 Mb.
+- Host-gene "reported" match splits Catalog gene lists on `,` `;` ` - ` ` x ` only (same rule as `02_bmi_assoc/06_relevance.R`).
 
 ## Outputs
 
@@ -77,27 +74,3 @@ results/
     enrichment_summary.tsv, cross_trait_matrix.tsv, sig_peaks_annotated.tsv
     plots/ecdf_traits.png, enrichment_traits.png, cross_trait_heatmap.png
 ```
-
-## Results (run 2026-09-29)
-
-**Reproducibility:** bmi re-run matches `02_bmi_assoc` exactly (max |Δz| = 2e-14, 2,057 peaks).
-**Calibration:** permuted null λ = 0.92, 0 FDR hits → the pipeline is not inflating by construction.
-
-| trait | N (cases) | λ_GC | FDR | Bonf | Bonf after GC | own-GWAS % ≤100 kb, Bonf (null) | fold | p_perm |
-|---|---|---|---|---|---|---|---|---|
-| BMI | 309,453 | 2.33 | 161 | 50 | 7 | 90.0 (20.5) | 4.4 | 1e-4 |
-| Height | 309,453 | 2.80 | 374 | 126 | 40 | 96.8 (50.6) | 1.9 | 1e-4 |
-| LDL | 294,569 | 1.37 | 23 | 11 | 11 | 100 (8.5) | 11.8 | 1e-4 |
-| HbA1c | 295,228 | 1.88 | 126 | 44 | 10 | 68.2 (2.9) | 23.2 | 1e-4 |
-| CRP | 294,483 | 1.83 | 65 | 20 | 7 | 75.0 (3.9) | 19.2 | 1e-4 |
-| Reaction time | 306,847 | 1.71 | 10 | 7 | 1 | 71.4 (3.8) | 18.7 | 1e-4 |
-| AD-by-proxy | 304,562 (41,329) | 1.04 | 7 | 1 | 1 | FDR: 71.4 (18.7) | 3.8 | 0.004 |
-| Dementia | 309,453 (7,208) | 1.05 | 1 | 1 | 0 | — | — | — |
-| Permuted null | 309,453 | 0.92 | 0 | 0 | 0 | — | — | — |
-
-(N = phenotype-table count. Analysed N/cases — prediction + covariates + centres in the meta — are in `summary_traits.tsv` `n_analysed`/`n_case_analysed` and in `summary_table.pdf`; e.g. AD-by-proxy 303,998 (41,262), dementia 308,231 (7,187; one centre with 7 cases dropped).)
-
-- Every trait with hits is enriched near its own GWAS loci (p_perm ≤ 0.004). λ tracks trait polygenicity/N (height > BMI > HbA1c/CRP > LDL > AD), consistent with polygenic signal.
-- **AD-by-proxy / dementia:** top peak **PICALM** (Bonferroni in both); FDR peaks also **TMEM106B** (×2) and **HEATR4** (chr14, ~400 kb from PSEN1). No peaks in the APOE ±1 Mb region.
-- **Specificity (`cross_trait_matrix.tsv`):** own-trait fold is the row maximum for BMI, HbA1c, CRP, reaction time and AD-by-proxy. Exceptions: **LDL** (11.3× own vs 13.8× HbA1c) — 7/23 LDL peaks are one RHD/RHCE cluster (chr1:25.3 Mb), also an HbA1c (erythrocyte) locus; **height** — its GWAS set is so dense (38k SNPs; 50% of NS peaks already within 100 kb) that fold is compressed. Fold is not comparable across GWAS sets of different density.
-- Caveat: enrichment counts peaks, and neighbouring peaks share cis SNPs (e.g. the RHD cluster), so peaks are not independent; a locus-clumped version would be more conservative.

@@ -2,9 +2,7 @@
 
 Exploratory, standalone (`scratch/`). Tests whether a per-sample **global**
 5hmC summary differs between binary-phenotype groups. Does NOT modify any
-existing pipeline. Motivation: literature reports global 5hmC decreases in
-malignant tissue — does a global AD-vs-control shift appear here, and how much
-is confounding?
+existing pipeline.
 
 ## Comparisons (per-study + IVW meta; unadjusted & adjusted)
 
@@ -39,13 +37,7 @@ sbatch slurm_run.sh        # or: module load r/4.5.0 then Rscript each in order
 Rscript test_lib.R         # unit tests for lib_global.R
 ```
 
-## Interpretation & limitations
-- Metric is built from **normalized** peak signal; the **adjusted** effect is a
-  global shift *beyond* age/sex/education/PMI/study.
-- **Cell-type composition is unavailable**, so an adjusted AD difference cannot
-  be separated from neuron-loss / changing neuron:glia ratio. Do not
-  over-interpret.
-- Unadjusted vs adjusted are reported side by side: the gap quantifies how much
-  apparent global difference the measured confounders explain.
-- Predicted 5hmC is a genetically-imputed surrogate; observed (test 1) is the
-  primary biological readout, predicted (2, 3) are secondary.
+## Notes
+- Metric is built from **normalized** peak signal.
+- Cell-type composition is not included as a covariate.
+- Unadjusted and adjusted results are reported side by side.

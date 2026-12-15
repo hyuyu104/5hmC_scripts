@@ -12,19 +12,12 @@ Builds directly on `02_bmi_assoc`: reuses its ROSMAP EN models, hg19 SNP map, an
 already-computed European predictions. The one new heavy step is predicting 5hmC for the
 non-European individuals that `02` never scored.
 
-## Important caveat: imputed 5hmC is a pure genetic score
+## Design
 
-Predicted 5hmC = intercept + Σ (EN coefficient × standardized dosage). It is a deterministic
-function of genotype only. Therefore:
-
-- Its association with genetic ancestry (Q2) reflects **allele-frequency / LD differences by
-  construction** — a genetic phenomenon, **not** SDOH/environmental confounding. Environmental
-  confounding of 5hmC with ancestry would only be visible in **measured** 5hmC, which UKB does
-  not have. Q2 quantifies the genetic-ancestry signal baked into imputed 5hmC — a portability
-  caution for cross-ancestry TWAS. `05` includes a `+sex+educ+centre` sensitivity model to make
-  this concrete: the PC signal is essentially unchanged.
-- Because imputed levels differ systematically by ancestry (Q2), the factor associations (Q1)
-  are run **within** clusters with PC adjustment, and compared across clusters rather than pooled.
+- Predicted 5hmC = intercept + Σ (EN coefficient × standardized dosage), computed from genotype.
+- Q2 regresses predicted 5hmC on genetic PCs; `05` also fits a `+sex+educ+centre` sensitivity model.
+- Q1 associations are run **within** clusters with PC adjustment and compared across clusters
+  rather than pooled.
 
 ## Ancestry clusters (self-reported ethnicity, field 21000)
 
@@ -84,12 +77,11 @@ results/
 
 ## Key design choices
 
-- **Reuse, don't recompute** European predictions (pure genotype score → identical to `02`).
+- **Reuse, don't recompute** European predictions (same models and genotypes as `02`).
 - **Self-reported clusters** (transparent, no clustering step); European subsampled to ~50k.
 - **Pooled within-cluster regression** (not per-centre IVW) so small clusters are handled
   uniformly; `centre` kept as a covariate. Min cluster N = 200 to fit a peak.
-- **Runtime**: only `02` is heavy (~80k samples, array 1–22 on `--partition=spill`), smaller
-  than the 308k European run already completed in `02_bmi_assoc`. End-to-end well under 6 h.
+- **Runtime**: only `02` is heavy (~80k samples, array 1–22 on `--partition=spill`).
 
 ## How to run
 

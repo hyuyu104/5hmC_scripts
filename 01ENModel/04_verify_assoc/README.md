@@ -1,6 +1,6 @@
 # 04_verify_assoc — Prediction Validity
 
-Validates that EN-predicted 5hmC levels recover known phenotype associations in ROSMAP. Compares meta-analysis p-values from predicted 5hmC vs. observed 5hmC residuals across 10 Alzheimer's disease-related phenotypes.
+Tests whether EN-predicted 5hmC levels recover known phenotype associations in ROSMAP. Compares meta-analysis p-values from predicted 5hmC vs. observed 5hmC residuals across 10 Alzheimer's disease-related phenotypes.
 
 ## Inputs
 
@@ -54,7 +54,3 @@ sh submit_all.sh
 ```
 
 Steps run as a SLURM dependency chain on `--partition=spill`. Email notifications sent on FAIL (all steps) and END (final step).
-
-## Interpretation
-
-A positive Spearman ρ between log10(p_predicted) and log10(p_observed) indicates that genetically predicted 5hmC captures biologically meaningful signal related to a given phenotype. Strong agreement (ρ > 0.3, p < 0.05) for AD-related phenotypes (amyloid, tangles, gpath) supports the EN models for downstream use in external cohorts.

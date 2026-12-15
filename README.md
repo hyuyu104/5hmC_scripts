@@ -27,7 +27,7 @@ Each task has its own folder with numbered scripts (`01_*.R`, `02_*.sh`, …), S
 | `02a_EN_MAP` | EN trained in MAP and tested in held-out ROS (cross-study generalizability) | Supplement |
 | `02b_EN_ROSMAP` | **Final models**: EN on all 871 participants, CV-R² ≥ 0.10 → 2,059 peaks | Fig 1 |
 | `03_peak_list` | Points `<PROJECT_DIR>/data/01_en_peaks` at the chosen model set (02b) | |
-| `04_verify_assoc` | Predicted vs observed 5hmC give the same associations with 10 AD phenotypes in ROSMAP | Fig 1D, S2 |
+| `04_verify_assoc` | Compares associations of predicted vs observed 5hmC with 10 AD phenotypes in ROSMAP | Fig 1D, S2 |
 | `05_peak_annotation` | Genomic and chromatin-state context of the predictable peaks | Fig S1 |
 | **02ADSP/** | Applying the models to ADSP WGS (individual level) | |
 | `01_geno_overlap`, `02_pheno_assoc` | First two-step pipeline (superseded by `03`) | |
@@ -52,7 +52,7 @@ Each task has its own folder with numbered scripts (`01_*.R`, `02_*.sh`, …), S
 | `07_results` | Significant peaks, plots, cross-GWAS consistency, direction checks | Fig 2, S4–S5 |
 | **05Supplementary/** | Secondary analyses | |
 | `01_global_5hmC` | Global 5hmC vs AD (observed and predicted) | Fig S7 |
-| `02_ad_direction` | Diagnoses why AD directions differ between the 5WAS and individual-level ADSP | Response to reviewers |
+| `02_ad_direction` | Compares AD association directions between the 5WAS and individual-level ADSP | Response to reviewers |
 | `03_ad_gwas_overlap` | Sample overlap and genetic correlation among the AD GWAS (LDSC) | Response to reviewers |
 | **figures/** | Python scripts for the manuscript figure panels (`part1`–`part3`, shared `style.py`) | all |
 
@@ -143,9 +143,7 @@ and ROSMAP subject IDs).
 
 - Genome builds: ROSMAP genotypes, peaks and models are **GRCh38**. UKB imputed v3 is
   **GRCh37**: model SNPs are lifted to hg19 (`03UKB/00_liftover`); the UKB data are not lifted.
-- Per-folder READMEs were written during development. They keep notes on design decisions,
-  superseded runs and intermediate results, which helps with reproducibility. They may mention
-  job IDs and dates that apply only to the original run.
+- Per-folder READMEs describe each folder's scripts, inputs, outputs and design choices.
 
 ## License
 

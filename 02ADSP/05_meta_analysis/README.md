@@ -10,7 +10,7 @@ Combines ROSMAP-proper (ROS + MAP) and ADSP (16 external cohorts) per-study asso
 | `02ADSP/03_assoc_one_step/results/assoc_AD_per_study.tsv` | ADSP per-study AD associations (**logistic, log-OR**; cohorts with ≥5 cases and ≥5 controls, 16 incl. ROS/MAP); columns: `peak_id, study, beta, se, t_stat (z), p_value, n` |
 | `data/ROSMAP/hmc_gene_annotation.txt` | Peak genomic coordinates and gene annotations |
 
-**Scale (2026-10-28):** both inputs are now per-study logistic regressions (log-OR). Before, ADSP used a linear probability model, so IVW pooled log-ORs with LPM betas, and the ADSP side was dominated by WRAP (2 cases); see `02ADSP/03_assoc_one_step/README.md`. The predictor still differs by design: observed 5hmC in ROS/MAP vs predicted 5hmC in ADSP.
+**Scale:** both inputs are per-study logistic regressions (log-OR). The predictor differs by design: observed 5hmC in ROS/MAP vs predicted 5hmC in ADSP.
 
 **Note:** MAP and ROS are present in both inputs. They are excluded from the ADSP file before combining to avoid double-counting samples.
 
@@ -43,4 +43,4 @@ sbatch run_meta_analysis.sh
 sh run_meta_analysis.sh
 ```
 
-> **Superseded (2026-11-10):** this pooled ROSMAP *measured* 5hmC with ADSP *predicted* 5hmC (ROSMAP carried ~62% of the weight). The manuscript now uses the ADSP-only analysis in `../06_exclude_rosmap/`.
+> **Superseded:** this pools ROSMAP *measured* 5hmC with ADSP *predicted* 5hmC. Superseded by the ADSP-only analysis in `../06_exclude_rosmap/`.

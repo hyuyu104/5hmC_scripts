@@ -14,10 +14,13 @@ alternate_ids	rsid	chromosome	position	number_of_alleles	first_allele	alternativ
 2. UKB BMI data: `<UKB_BMI_DIR>/UKB_all_BMI.txt`
 Tab-separated, two columns: `eid` (UKB participant ID) and `BMI` (kg/m², field 21001). No example rows are shown, so that no participant-level values appear in the docs.
 
-## Analysis
+## Analysis subfolders
 
-### Step 1: check overlap
-
-### Step 2: predict 5hmC using trained model
-
-### Step 3: test association between predicted 5hmC and phenotypes
+| Folder | Content |
+|---|---|
+| `00_liftover` | hg38 → hg19 map of the 71,899 model predictor SNPs (`model_snps_hg19.rds`) |
+| `01_prepare_data` | Old sample/covariates: self-reported White, education from field 845. **Superseded** by `05_ukb400k` |
+| `02_bmi_assoc` | Old BMI analysis (centre-stratified OLS + IVW). Superseded; kept for `old_vs_new.tsv` and its `models_norms.rds` (reused by `05_ukb400k`) |
+| `03_ancestry` | Ancestry analysis (reuses the `02_bmi_assoc` predictions) |
+| `04_multi_trait` | Old 9-trait panel. Superseded; `traits.tsv` and the GWAS Catalog downloads (`results/gwas`) are reused by `05_ukb400k` |
+| **`05_ukb400k`** | **Primary UKB analysis**: Rowland et al. 2022 design. Lab European sample, education from field 6138, predictors with INFO > 0.8 and MAF > 0.05, array covariate, REGENIE. BMI and the 9-trait panel, enrichment, BMI relevance. See its README |

@@ -1,6 +1,7 @@
 # %%
 # Data prep (Part 3) — annotate UKB BMI peaks with nearest BMI-GWAS-locus
-#   distance and host-gene BMI flag. Writes bmi_peaks_annotated.tsv used by
+#   distance and host-gene BMI flag. Dec 2026: reads the ~446k REGENIE run
+#   (03UKB/05_ukb400k; override with HMC_UKB_RES). Writes bmi_peaks_annotated.tsv used by
 #   02_fig4_*.py and 03_figS6_*.py. Python port of 03UKB/02_bmi_assoc/06_relevance.R.
 #
 # 2026-11-10: made identical to the R rules (the numbers quoted in the text):
@@ -17,12 +18,12 @@ import pandas as pd
 from scipy import stats
 
 BASE = os.environ.get("HMC_BASE", "<PROJECT_DIR>")
-UKB = os.path.join(BASE, "03UKB/02_bmi_assoc/results")
+UKB = os.environ.get("HMC_UKB_RES", os.path.join(BASE, "03UKB/05_ukb400k/results"))  # Dec 2026 ~446k REGENIE run
 OUT = os.path.join(UKB, "bmi_peaks_annotated.tsv")
 
 # %%
 # ---- BMI association per peak ----
-assoc = pd.read_csv(os.path.join(UKB, "assoc_bmi.tsv"), sep="\t")
+assoc = pd.read_csv(os.path.join(UKB, "assoc", "assoc_bmi.tsv"), sep="\t")
 assoc = assoc[assoc["p_meta"].notna()].sort_values("p_meta").reset_index(drop=True)
 m = len(assoc)
 assoc["fdr"] = stats.false_discovery_control(assoc["p_meta"])
@@ -42,7 +43,8 @@ df["chr"] = df["chr"].astype(int)
 
 # %%
 # ---- GWAS-Catalog BMI loci (hg38) ----
-g = pd.read_csv(os.path.join(UKB, "gwas_bmi_assoc.tsv"), sep="\t", dtype=str, quoting=3)
+g = pd.read_csv(os.path.join(BASE, "03UKB/02_bmi_assoc/results/gwas_bmi_assoc.tsv"),
+                sep="\t", dtype=str, quoting=3)
 bmi_genes = set()
 for v in pd.concat([g["MAPPED_GENE"], g["REPORTED GENE(S)"]]).dropna():
     bmi_genes.update(t.strip().upper() for t in re.split(r"[,;]| - | x ", v))

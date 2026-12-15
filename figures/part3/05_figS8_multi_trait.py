@@ -4,6 +4,7 @@
 #   B: own-trait GWAS-Catalog enrichment: % of significant peaks within 100 kb of a
 #      trait-associated SNP (observed) vs 10,000 random draws of tested peaks (null 95% range)
 #      Bonferroni set for quantitative traits; FDR set for AD-by-proxy (1 Bonferroni peak)
+#   (Dec 2026: reads the ~446k REGENIE run, 03UKB/05_ukb400k; override with HMC_UKB_MT)
 #   C: cross-trait specificity: fold enrichment of each trait's FDR peaks (rows) near each
 #      trait's GWAS-Catalog loci (columns); own trait outlined
 import os
@@ -24,7 +25,7 @@ except NameError:  # interactive cell run
 from style import set_style, PRIMARY, NEUTRAL, THRESHOLD
 set_style()
 
-MT = os.path.join(BASE, "03UKB/04_multi_trait")
+MT = os.environ.get("HMC_UKB_MT", os.path.join(BASE, "03UKB/05_ukb400k"))  # Dec 2026 ~446k REGENIE run
 traits = pd.read_csv(os.path.join(MT, "traits.tsv"), sep="\t")
 LAB = dict(zip(traits["trait"], traits["label"]))
 LAB.update({"reaction_time": "Reaction time", "ad_proxy": "AD-by-proxy",
@@ -72,8 +73,13 @@ fig.savefig(os.path.join(OUTDIR, "S8a_ukb_traits_qq.png"), dpi=300, bbox_inches=
 ########################################################################
 rows = []
 for t in ["bmi", "height", "ldl", "hba1c", "crp", "reaction_time", "ad_proxy"]:
-    st = "FDR" if t == "ad_proxy" else "Bonferroni"
-    r = enr[(enr["trait"] == t) & (enr["set"] == st)].iloc[0]
+    # Bonferroni set when it has >= 3 peaks (enrichment computed), else the FDR set
+    eb = enr[(enr["trait"] == t) & (enr["set"] == "Bonferroni")]
+    st = "Bonferroni" if len(eb) and pd.notna(eb["fold"].iloc[0]) else "FDR"
+    r = enr[(enr["trait"] == t) & (enr["set"] == st)]
+    if not len(r) or pd.isna(r["fold"].iloc[0]):
+        continue
+    r = r.iloc[0]
     rows.append(dict(trait=t, set=st, n=int(r["n_sig"]), obs=r["pct_100kb_obs"],
                      null=r["pct_100kb_null"], lo=r["null_lo"], hi=r["null_hi"],
                      fold=r["fold"], p=r["p_perm"]))
@@ -104,7 +110,8 @@ fig.savefig(os.path.join(OUTDIR, "S8b_ukb_own_trait_enrichment.png"), dpi=300,
 ########################################################################
 #   Figure S8c: cross-trait specificity matrix (FDR peak sets x GWAS-Catalog sets)
 ########################################################################
-TR = ["bmi", "height", "ldl", "hba1c", "crp", "reaction_time", "ad_proxy"]
+TR = [t for t in ["bmi", "height", "ldl", "hba1c", "crp", "reaction_time", "ad_proxy"]
+      if t in set(mat["trait"])]
 gid = dict(zip(traits["trait"], traits["gwas_id"]))
 M = mat.pivot(index="trait", columns="gwas_id", values="fold").loc[TR, [gid[t] for t in TR]]
 P = mat.pivot(index="trait", columns="gwas_id", values="p_perm").loc[TR, [gid[t] for t in TR]]

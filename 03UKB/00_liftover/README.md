@@ -43,12 +43,6 @@ python3 verify_bgi.py   # optional QC
 sbatch slurm_02.sh                       # coverage report
 ```
 
-## Results of the latest build
-
-- Unique autosomal model SNPs: **71,899**; all found both alleles in the training bim; 10,011 palindromic (A/T or C/G).
-- Lifted within same chromosome: **71,847 (99.93%)**; 49 unmapped, 3 cross-chromosome (dropped).
-- UKB `.bgi` QC (300 sampled): 265 positions present, **264/265 (99.6%) allele-concordant** (direct or strand-complement). Position misses reflect imputation-panel differences (ROSMAP TOPMed-style vs UKB HRC/1000G), quantified per peak by `02_coverage_report.R`.
-
 ## Harmonization (applied in `02_predict_chr.R`)
 
 For each UKB variant at the lifted hg19 position, with model alleles {effect, other} and UKB {COUNTED, ALT}:

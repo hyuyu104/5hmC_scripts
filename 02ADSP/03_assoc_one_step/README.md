@@ -26,7 +26,7 @@ eliminated.
 | `03_predict_chr.R` | Array 1-22 | For each chromosome: parse model SNPs → bcftools GT query → determine orientation in memory → flip → standardize → predict; save per-chr prediction matrix |
 | `04_combine_pred.R` | Single job | Merge per-chr matrices into `predicted_5hmc.rds` |
 | `05_assoc.R` | Single job | Per-study regression of each phenotype on predicted 5hmC (+ age, sex[, education]), IVW meta-analysis across studies. Quantitative outcomes (tau/pTau/cognition): linear. **Binary AD: logistic (beta = log-OR), cohorts with ≥5 cases and ≥5 controls only** (see below) |
-| `06_check_output.R` | Single job | One-off check that this pipeline reproduced `02_pheno_assoc/results/`. **AD checks now fail by design** (AD model changed 2026-10-28); the other phenotypes still match |
+| `06_check_output.R` | Single job | One-off check that this pipeline reproduced `02_pheno_assoc/results/` |
 
 ## Outputs (`results/`)
 
@@ -40,15 +40,12 @@ eliminated.
 | `assoc_{pheno}_per_study.tsv` | Per-study regression results |
 | `assoc_all.tsv` | All phenotypes combined |
 
-## AD model change (2026-10-28)
+## AD model
 
-AD was previously fit with a linear probability model (`lm`) per cohort, then IVW. An LPM's SE shrinks
-with the cohort's case fraction p(1−p), so IVW gave near-all-control cohorts a huge weight: **WRAP (2 cases
-/ 561) took a median 68% of the weight** and ADC (5,599, 70% cases) 16%. AD now uses per-cohort logistic
-regression and requires ≥5 cases and ≥5 controls (`MIN_CASE_CTRL`), which drops WRAP and University of Miami
-(1 control); under logistic IVW ADC carries ~60%. The betas are now log-ORs, the same scale as the ROSMAP
-side of `05_meta_analysis`. The old LPM outputs are archived in `05Supplementary/02_ad_direction/results/old_LPM/`.
-Diagnosis: `05Supplementary/02_ad_direction/README.md` (Part 2).
+AD uses per-cohort logistic regression rather than a linear probability model (`lm`); an LPM's SE shrinks
+with the cohort's case fraction p(1−p), so IVW would give near-all-control cohorts a large weight. Cohorts
+must have ≥5 cases and ≥5 controls (`MIN_CASE_CTRL`). The betas are log-ORs, the same scale as the ROSMAP
+side of `05_meta_analysis`.
 
 ## Running
 

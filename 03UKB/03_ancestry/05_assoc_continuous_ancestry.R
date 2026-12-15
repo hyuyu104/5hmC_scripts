@@ -4,10 +4,7 @@ library(data.table)
 # with imputed 5hmC levels, and how strongly? For each peak, across the pooled
 # all-ancestry sample:
 #   lm(pred_hmc ~ PC1..PC10)   -> joint F-test p + model R^2
-# Because predicted 5hmC is a PURE GENETIC SCORE, any PC association reflects
-# allele-frequency/LD differences by construction, NOT SDOH/environment. We
-# confirm this with a sensitivity model adding sex+educ+centre: R^2 for the PCs
-# is essentially unchanged (the added covariates carry no extra genetic signal).
+# Sensitivity model: lm(pred_hmc ~ PC1..PC10 + sex + educ + centre) -> R^2.
 
 WKDIR   <- "<PROJECT_DIR>"
 OUT_DIR <- file.path(WKDIR, "03UKB/03_ancestry/results")
@@ -66,7 +63,7 @@ for (i in seq_along(peak_ids)) {
   f_p    <- lm_Fp(fit_pc)
   betas  <- coef(fit_pc)                               # (Intercept), Xp1..Xp10
 
-  # Sensitivity: add SDOH-like covariates; report the change in R^2
+  # Sensitivity: add sex, educ, centre; report R^2
   d   <- data.frame(y = y, Xp, sens[ok, , drop = FALSE])
   fit_s <- tryCatch(
     lm(as.formula(paste("y ~", paste(c(colnames(Xp), "sex", "educ", "centre"),
@@ -99,8 +96,7 @@ cat(sprintf("F-test p<0.05: %d (%.1f%%) | p<Bonferroni(%.2e): %d (%.1f%%)\n",
             sum(dt$f_p < 0.05,  na.rm = TRUE), 100 * mean(dt$f_p < 0.05,  na.rm = TRUE),
             bonf,
             sum(dt$f_p < bonf, na.rm = TRUE), 100 * mean(dt$f_p < bonf, na.rm = TRUE)))
-cat(sprintf("Sensitivity (+sex+educ+centre): median R^2 %.4f (PC-only median %.4f) — "
+cat(sprintf("Sensitivity (+sex+educ+centre): median R^2 %.4f (PC-only median %.4f)\n"
             , median(dt$r2_sens, na.rm = TRUE), median(dt$r2_pc)))
-cat("difference reflects only non-genetic covariates, not confounding of the PC signal.\n")
 cat(sprintf("Saved %s\n", basename(out_file)))
 cat("Done.\n")

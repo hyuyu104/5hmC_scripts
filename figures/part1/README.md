@@ -1,4 +1,4 @@
-# part1 — "Genetic prediction of brain 5hmC recovers heritable, disease-relevant signal"
+# part1
 
 Figure panels for manuscript **Section 1 / Figure 1** (+ Supplementary S1–S3). Each script is a
 `# %%`-cell Python file: real data loading first, then an editable plotting block delimited by
@@ -20,5 +20,5 @@ QQ/background, `THRESHOLD=red` dashed for thresholds, `ACCENT`/`DENSITY_CMAP` fo
 and `manhattan_plot()` (`tab20[-2:]` chromosome colors) for all Manhattans. Fig S1/S2/S3 import it.
 
 **Manuscript Fig 1** is a manual schematic (no script); file prefixes `1*` = manuscript Fig 2.
-**Nov 2026:** `00`–`02` are the user's 9/20–21 server versions, now synced locally (BASE → /vast, `HMC_BASE`/`HMC_PLOT_OUT` overrides, "mean CV R²" → "CV R²", tight bbox + PNG output).
-**Nov 23 2026:** the Fig S1b host-gene placeholder was replaced by panels b–d, built from `01ENModel/05_peak_annotation`. Run that analysis first.
+`00`–`02` accept `HMC_BASE`/`HMC_PLOT_OUT` env overrides and also write PNG output.
+Fig S1 panels b–d are built from `01ENModel/05_peak_annotation`. Run that analysis first.

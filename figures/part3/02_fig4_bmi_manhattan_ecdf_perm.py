@@ -13,6 +13,7 @@ import seaborn as sns
 BASE = os.environ.get("HMC_BASE", "<PROJECT_DIR>")
 OUTDIR = os.environ.get("HMC_PLOT_OUT", os.path.join(BASE, "figures/output"))
 os.makedirs(OUTDIR, exist_ok=True)
+UKB = os.environ.get("HMC_UKB_RES", os.path.join(BASE, "03UKB/05_ukb400k/results"))  # Dec 2026 ~446k REGENIE run
 
 sys.path.insert(0, os.path.join(BASE, "plots"))
 from style import set_style, manhattan_plot, PRIMARY, NEUTRAL, THRESHOLD
@@ -21,7 +22,7 @@ set_style()
 # %%
 # ---- data ----
 df = pd.read_csv(
-    os.path.join(BASE, "03UKB/02_bmi_assoc/results/bmi_peaks_annotated.tsv"), sep="\t")
+    os.path.join(UKB, "bmi_peaks_annotated.tsv"), sep="\t")
 df["chr"] = pd.to_numeric(df["chr"], errors="coerce")
 df = df.dropna(subset=["chr", "pos"]).copy()
 df["chr"] = df["chr"].astype(int)

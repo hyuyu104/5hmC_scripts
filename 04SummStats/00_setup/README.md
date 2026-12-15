@@ -29,10 +29,9 @@ The `otters` conda env is **separate from `iqtl`** on purpose — OTTERS pins ol
 pandas/scipy/numpy/pysam (1.4.4 / 1.7.3 / 1.21.5 / 0.19.1) that would otherwise clobber
 the shared `iqtl` env. `htslib` in the env provides `bgzip`/`tabix`.
 
-## OTTERS interface facts (verified from the installed repo — these drive later stages)
+## OTTERS interface facts (verified from the installed repo)
 
-These were confirmed by reading `tools/OTTERS/example.sh` and `README.md`, and they
-**correct/refine the plan**:
+These were confirmed by reading `tools/OTTERS/example.sh` and `README.md`:
 
 1. **Stage I (`training.py`) `--models` token is `PT,lassosum,SDPR,PRScs`** (P+T is one
    token here). It also needs **`--lassosum_ld_blocks=EUR.hg38`** (Berisa–Pickrell EUR
@@ -50,7 +49,7 @@ These were confirmed by reading `tools/OTTERS/example.sh` and `README.md`, and t
 6. There is a `prepare.py`, but `training.py` performs preparation internally; the
    example calls `training.py` directly on the raw sst + geno. No separate prepare step.
 
-## Output formats (confirmed from the passing smoke test — drive Tasks 6–10)
+## Output formats (confirmed from the smoke test)
 
 - **Stage I training weights** — one file per model in `<out_dir>/`:
   `P0.001.txt`, `P0.05.txt`, `lassosum.txt`, `SDPR.txt`, `PRScs.txt`.

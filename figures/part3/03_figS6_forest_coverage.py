@@ -8,8 +8,9 @@ from scipy import stats
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-BASE = "<PROJECT_DIR>"
-OUTDIR = os.path.join(BASE, "figures/output")
+BASE = os.environ.get("HMC_BASE", "<PROJECT_DIR>")
+OUTDIR = os.environ.get("HMC_PLOT_OUT", os.path.join(BASE, "figures/output"))
+UKB = os.environ.get("HMC_UKB_RES", os.path.join(BASE, "03UKB/05_ukb400k/results"))  # Dec 2026 ~446k REGENIE run
 os.makedirs(OUTDIR, exist_ok=True)
 
 sys.path.insert(0, os.path.join(BASE, "plots"))
@@ -19,7 +20,7 @@ set_style()
 # %%
 # ---- data ----
 df = pd.read_csv(
-    os.path.join(BASE, "03UKB/02_bmi_assoc/results/bmi_peaks_annotated.tsv"), sep="\t")
+    os.path.join(UKB, "bmi_peaks_annotated.tsv"), sep="\t")
 cov = pd.read_csv(
     os.path.join(BASE, "03UKB/00_liftover/results/peak_coverage.tsv"), sep="\t")
 
@@ -35,7 +36,7 @@ fig, ax = plt.subplots(figsize=(3.6, 4))
 ax.errorbar(top["beta_meta"], lab, xerr=1.96 * top["se_meta"], fmt="o", capsize=2,
             color=PRIMARY)
 ax.axvline(0, ls="--", lw=.8, color=NEUTRAL)
-ax.set_xlabel("BMI meta effect (β ± 95% CI)")
+ax.set_xlabel("BMI effect (SD per SD of\npredicted 5hmC; β ± 95% CI)")
 ax.set_title("Top UKB BMI peaks")
 fig.savefig(os.path.join(OUTDIR, "S6a_bmi_forest.svg"),
             bbox_inches="tight", transparent=True)
